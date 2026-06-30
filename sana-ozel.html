@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sana Özel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+  :root{
+    --black:#08080b;
+    --navy-deep:#0c1326;
+    --navy:#16213e;
+    --navy-light:#26335a;
+    --red-deep:#5c0f18;
+    --red:#8e1b28;
+    --red-bright:#b82332;
+    --cream:#f3ece0;
+    --cream-dim:#cabfac;
+    --gold:#a9854f;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'EB Garamond', serif;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+
+  /* ---------- HERO / ENVELOPE ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    background:
+      radial-gradient(ellipse at 50% 20%, var(--navy) 0%, var(--navy-deep) 45%, var(--black) 100%);
+    text-align:center;
+    padding:32px;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: repeating-linear-gradient(0deg, rgba(184,35,50,0.035) 0px, rgba(184,35,50,0.035) 1px, transparent 1px, transparent 80px);
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:1rem;
+    color:var(--cream-dim);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    opacity:0.85;
+  }
+
+  .hero h1{
+    font-size:clamp(2.2rem, 6vw, 3.6rem);
+    color:var(--cream);
+    font-style:italic;
+    margin-bottom:48px;
+    text-shadow:0 0 40px rgba(184,35,50,0.25);
+  }
+
+  .envelope-wrap{
+    cursor:pointer;
+    position:relative;
+    width:min(86vw, 360px);
+    transition:transform 0.4s ease;
+  }
+  .envelope-wrap:hover{ transform: translateY(-4px) scale(1.015); }
+  .envelope-wrap:active{ transform: translateY(-1px) scale(0.99); }
+
+  .envelope-hint{
+    margin-top:22px;
+    font-style:italic;
+    color:var(--cream-dim);
+    font-size:1.05rem;
+    animation:pulseHint 2.6s ease-in-out infinite;
+  }
+  @keyframes pulseHint{ 0%,100%{opacity:0.55;} 50%{opacity:1;} }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:28px;
+    font-size:0.85rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    opacity:0;
+    transition:opacity 0.6s ease;
+  }
+  .scroll-cue.show{ opacity:0.6; }
+
+  /* ---------- LETTER ---------- */
+  .letter-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg, var(--black) 0%, var(--navy-deep) 100%);
+    padding:90px 24px;
+  }
+
+  .letter{
+    max-width:620px;
+    background:linear-gradient(160deg, #110d10 0%, #15101a 100%);
+    border:1px solid rgba(169,133,79,0.25);
+    border-radius:2px;
+    padding:clamp(32px, 6vw, 64px);
+    position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,0.6), inset 0 0 60px rgba(142,27,40,0.06);
+  }
+
+  .letter::before{
+    content:"";
+    position:absolute;
+    top:14px; left:14px; right:14px; bottom:14px;
+    border:1px solid rgba(169,133,79,0.18);
+    pointer-events:none;
+  }
+
+  .letter-mark{
+    font-style:italic;
+    color:var(--red-bright);
+    font-size:1.1rem;
+    margin-bottom:6px;
+    display:block;
+  }
+
+  .letter h2{
+    font-size:clamp(1.8rem,4vw,2.4rem);
+    color:var(--cream);
+    font-style:italic;
+    margin-bottom:28px;
+  }
+
+  .letter-body{
+    font-size:1.18rem;
+    line-height:1.9;
+    color:var(--cream-dim);
+  }
+  .letter-body p{ margin-bottom:1.3em; }
+  .letter-body .name-fill, .letter-body .her-name{
+    color:var(--red-bright);
+    font-style:italic;
+  }
+
+  .letter-sign{
+    margin-top:34px;
+    text-align:right;
+    font-style:italic;
+    font-size:1.25rem;
+    color:var(--cream);
+  }
+
+  .edit-note{
+    margin-top:46px;
+    font-size:0.85rem;
+    color:var(--cream-dim);
+    opacity:0.5;
+    font-style:italic;
+    border-top:1px dashed rgba(169,133,79,0.25);
+    padding-top:14px;
+  }
+
+  /* ---------- MEMORIES ---------- */
+  .memories{
+    padding:110px 24px;
+    background:var(--navy-deep);
+    text-align:center;
+  }
+  .memories .eyebrow{ color:var(--red-bright); }
+  .memories h2{
+    font-size:clamp(2rem,5vw,2.8rem);
+    font-style:italic;
+    color:var(--cream);
+    margin-bottom:60px;
+  }
+
+  .polaroids{
+    display:flex;
+    flex-wrap:wrap;
+    gap:36px;
+    justify-content:center;
+    max-width:980px;
+    margin:0 auto;
+    position:relative;
+  }
+
+  .sticker{
+    position:absolute;
+    pointer-events:none;
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,0.4));
+    z-index:5;
+  }
+  .sticker svg{ display:block; }
+
+  .polaroid{ position:relative; overflow:visible; }
+
+  .polaroid{
+    background:#f3ece0;
+    padding:14px 14px 50px;
+    width:230px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.45);
+    transform:rotate(var(--r,-3deg));
+    transition:transform 0.35s ease;
+    position:relative;
+  }
+  .polaroid:nth-child(1){ --r:-5deg; }
+  .polaroid:nth-child(2){ --r:3deg; }
+  .polaroid:nth-child(3){ --r:-2deg; }
+  .polaroid:hover{ transform:rotate(0deg) scale(1.04); }
+
+  .polaroid .img-slot{
+    width:100%;
+    aspect-ratio:1/1.05;
+    background:
+      linear-gradient(135deg, var(--navy) 0%, var(--black) 60%),
+      repeating-linear-gradient(45deg, rgba(184,35,50,0.08) 0 2px, transparent 2px 14px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(243,236,224,0.35);
+    font-family:'EB Garamond',serif;
+    font-style:italic;
+    font-size:0.95rem;
+    text-align:center;
+    padding:10px;
+  }
+  .polaroid .cap{
+    color:#1c1c1c;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.05rem;
+    margin-top:14px;
+    text-align:center;
+  }
+
+  /* ---------- FINALE ---------- */
+  .finale{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(ellipse at 50% 60%, var(--red-deep) 0%, var(--navy-deep) 48%, var(--black) 100%);
+    text-align:center;
+    padding:60px 24px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .finale-eyebrow{
+    color:var(--cream-dim);
+    font-style:italic;
+    margin-bottom:16px;
+    letter-spacing:0.08em;
+  }
+
+  .finale h2{
+    font-size:clamp(2.2rem,7vw,3.4rem);
+    font-style:italic;
+    color:var(--cream);
+    margin-bottom:50px;
+    max-width:680px;
+  }
+
+  .question-stage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:28px;
+    min-height:160px;
+  }
+
+  .btn-row{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    justify-content:center;
+    position:relative;
+    min-height:64px;
+  }
+
+  .btn{
+    font-family:'EB Garamond', serif;
+    font-size:1.15rem;
+    padding:16px 38px;
+    border-radius:2px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform 0.2s ease, background 0.2s ease;
+    letter-spacing:0.02em;
+  }
+
+  .btn-yes{
+    background:var(--red-bright);
+    color:var(--cream);
+    border-color:var(--red-bright);
+  }
+  .btn-yes:hover{ transform:translateY(-2px); background:#cf2a3c; }
+
+  .btn-no{
+    background:transparent;
+    color:var(--cream-dim);
+    border-color:rgba(243,236,224,0.3);
+    position:relative;
+    transition:transform 0.15s ease, left 0.15s ease, top 0.15s ease;
+  }
+
+  .reveal{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+  .reveal.show{ display:flex; animation:fadeUp 0.7s ease; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+  .reveal-title{
+    font-size:clamp(1.8rem,5vw,2.6rem);
+    font-style:italic;
+    color:var(--red-bright);
+  }
+  .reveal-sub{
+    color:var(--cream-dim);
+    font-style:italic;
+    font-size:1.1rem;
+  }
+
+  .petal{
+    position:fixed;
+    top:-5%;
+    width:14px;
+    height:14px;
+    background:var(--red-bright);
+    border-radius:0 70% 0 70%;
+    pointer-events:none;
+    z-index:50;
+    opacity:0.9;
+  }
+
+  footer{
+    padding:26px;
+    text-align:center;
+    font-size:0.85rem;
+    color:var(--cream-dim);
+    opacity:0.4;
+    background:var(--black);
+    font-style:italic;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="eyebrow">küçük bir şey hazırladım</div>
+  <h1>Açmadan önce derin bir nefes al.</h1>
+
+  <div class="envelope-wrap" id="envelopeWrap" role="button" aria-label="Mektubu aç" tabindex="0">
+    <svg viewBox="0 0 340 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="env-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a2540"/>
+          <stop offset="100%" stop-color="#0c1326"/>
+        </linearGradient>
+        <linearGradient id="env-flap" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#26335a"/>
+          <stop offset="100%" stop-color="#16213e"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="40" width="320" height="170" rx="4" fill="url(#env-body)" stroke="#a9854f" stroke-opacity="0.35"/>
+      <polygon id="flap" points="10,40 330,40 170,150" fill="url(#env-flap)" stroke="#a9854f" stroke-opacity="0.4" style="transform-origin:170px 40px; transition:transform 0.7s cubic-bezier(.6,.2,.2,1);"/>
+      <polygon points="10,210 170,110 330,210" fill="#0c1326" opacity="0.5"/>
+      <circle id="seal" cx="170" cy="95" r="22" fill="#8e1b28" stroke="#5c0f18" stroke-width="2"/>
+      <text x="170" y="102" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="20" fill="#f3ece0">♥</text>
+    </svg>
+  </div>
+  <div class="envelope-hint" id="envHint">— dokun ve aç —</div>
+  <div class="scroll-cue" id="scrollCue">aşağı kaydır ↓</div>
+</section>
+
+<section class="letter-section" id="letterSection">
+  <div class="letter">
+    <span class="letter-mark">Sevgili,</span>
+    <h2 class="her-name">Nida</h2>
+    <div class="letter-body">
+      <p>Bunu yazarken aklımda tek bir şey vardı: seni gülümsetmek. Belki çok söz söylemeyi beceremiyorum ama bu sayfanın her satırı, sana ne kadar değer verdiğimi anlatmak için var.</p>
+      <p>Seninle geçen her an, sıradan bir günü bile özel kılıyor.</p>
+      <p>Seni seviyorum Nida. Bunu sana söylemenin en doğrusu bu kadar basit: seni seviyorum, ve bu sayfa tamamen bunu sana hissettirmek için var.</p>
+      <p>Bu mektubu açtığın için teşekkür ederim. Aşağıda sana göstermek istediğim birkaç şey daha var.</p>
+    </div>
+    <div class="letter-sign">— Ayaz</div>
+  </div>
+</section>
+
+<section class="memories">
+  <div class="eyebrow">anılarımız</div>
+  <h2>Birkaç kare, birçok anlam.</h2>
+  <div class="polaroids">
+    <div class="sticker" style="top:-22px; left:-18px; width:54px; transform:rotate(-18deg);">
+      <svg viewBox="0 0 100 90" width="100%"><path d="M50 85 C10 55 -5 25 20 10 C35 1 48 10 50 22 C52 10 65 1 80 10 C105 25 90 55 50 85 Z" fill="#b82332" stroke="#5c0f18" stroke-width="3"/></svg>
+    </div>
+    <div class="sticker" style="top:40%; right:-22px; width:46px; transform:rotate(14deg);">
+      <svg viewBox="0 0 100 90" width="100%"><path d="M50 85 C10 55 -5 25 20 10 C35 1 48 10 50 22 C52 10 65 1 80 10 C105 25 90 55 50 85 Z" fill="#16213e" stroke="#a9854f" stroke-width="3"/></svg>
+    </div>
+    <div class="sticker" style="bottom:-16px; left:34%; width:40px; transform:rotate(8deg);">
+      <svg viewBox="0 0 100 90" width="100%"><path d="M50 85 C10 55 -5 25 20 10 C35 1 48 10 50 22 C52 10 65 1 80 10 C105 25 90 55 50 85 Z" fill="#8e1b28" stroke="#08080b" stroke-width="3"/></svg>
+    </div>
+    <div class="sticker" style="top:-14px; right:6%; transform:rotate(-10deg);">
+      <div style="background:#0c1326; border:1.5px solid #a9854f; color:#f3ece0; font-family:'EB Garamond',serif; font-style:italic; font-size:0.85rem; padding:6px 14px; border-radius:20px;">sevgilim 💌</div>
+    </div>
+    <div class="sticker" style="bottom:10%; left:-8%; transform:rotate(10deg);">
+      <div style="background:#b82332; color:#f3ece0; font-family:'EB Garamond',serif; font-style:italic; font-size:0.85rem; padding:6px 14px; border-radius:20px; border:1.5px solid #5c0f18;">en sevdiğim ♥</div>
+    </div>
+    <div class="polaroid">
+  <div class="img-slot">
+    <img src="Ekran görüntüsü 2026-06-30 221208.png" alt="Fotoğraf 1" style="width:100%; height:100%; object-fit:cover;">
+  </div>
+  <div class="cap">ilk gün</div>
+</div>
+    <div class="polaroid">
+  <div class="img-slot">
+    <img src="canva-love-images-MAFLtuuIKTo.jpg" alt="Fotoğraf 1" style="width:100%; height:100%; object-fit:cover;">
+  </div>
+  <div class="cap">ilk gün</div>
+</div>
+    <div class="polaroid">
+  <div class="img-slot">
+    <img src="Ekran görüntüsü 2026-06-23 134308.png" alt="Fotoğraf 1" style="width:100%; height:100%; object-fit:cover;">
+  </div>
+  <div class="cap">ilk gün</div>
+</div>
+  </div>
+</section>
+
+<section class="finale">
+  <div class="finale-eyebrow">son olarak...</div>
+  <h2>Sana sormak istediğim bir şey var.</h2>
+
+  <div class="question-stage">
+    <div class="btn-row" id="btnRow">
+      <button class="btn btn-yes" id="btnYes">Evet</button>
+      <button class="btn btn-no" id="btnNo">Hayır</button>
+    </div>
+
+    <div class="reveal" id="reveal">
+      <div class="reveal-title">Biliyordum. ♥</div>
+      <div class="reveal-sub">Bunu hazırlarken seni düşündüm. İyi ki varsın.</div>
+    </div>
+  </div>
+</section>
+
+<footer>elle, sabırla ve biraz da heyecanla hazırlandı.</footer>
+
+<script>
+  // Envelope open
+  const envelopeWrap = document.getElementById('envelopeWrap');
+  const flap = document.getElementById('flap');
+  const envHint = document.getElementById('envHint');
+  const scrollCue = document.getElementById('scrollCue');
+  let opened = false;
+
+  function openEnvelope(){
+    if(opened) return;
+    opened = true;
+    flap.style.transform = 'rotateX(160deg)';
+    envHint.textContent = 'açıldı ♥';
+    scrollCue.classList.add('show');
+    setTimeout(()=>{
+      document.getElementById('letterSection').scrollIntoView({behavior:'smooth'});
+    }, 650);
+  }
+  envelopeWrap.addEventListener('click', openEnvelope);
+  envelopeWrap.addEventListener('keypress', (e)=>{ if(e.key==='Enter' || e.key===' ') openEnvelope(); });
+
+  // Playful "Hayır" button dodge
+  const btnNo = document.getElementById('btnNo');
+  const btnRow = document.getElementById('btnRow');
+  let dodgeCount = 0;
+
+  function dodge(){
+    const rowRect = btnRow.getBoundingClientRect();
+    const maxX = Math.max(rowRect.width - 140, 40);
+    const maxY = 90;
+    const x = (Math.random() - 0.5) * maxX;
+    const y = (Math.random() - 0.5) * maxY;
+    btnNo.style.position = 'relative';
+    btnNo.style.left = x + 'px';
+    btnNo.style.top = y + 'px';
+    dodgeCount++;
+    const texts = ['Hayır','Emin misin?','Bir daha dene','Olmaz öyle','Hadi ama','Son şans değil bu :)'];
+    btnNo.textContent = texts[Math.min(dodgeCount, texts.length-1)];
+  }
+  btnNo.addEventListener('mouseenter', dodge);
+  btnNo.addEventListener('click', (e)=>{ e.preventDefault(); dodge(); });
+  btnNo.addEventListener('touchstart', (e)=>{ e.preventDefault(); dodge(); });
+
+  // Yes button reveal + petals
+  const btnYes = document.getElementById('btnYes');
+  const reveal = document.getElementById('reveal');
+
+  function spawnPetals(){
+    for(let i=0;i<26;i++){
+      setTimeout(()=>{
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = Math.random()*100 + 'vw';
+        p.style.background = Math.random() > 0.5 ? '#b82332' : '#8e1b28';
+        p.style.animation = `fall ${3+Math.random()*2}s linear forwards`;
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(), 5200);
+      }, i*60);
+    }
+  }
+
+  const styleSheet = document.createElement('style');
+  styleSheet.textContent = `@keyframes fall { to { transform: translateY(110vh) rotate(340deg); opacity:0.3; } }`;
+  document.head.appendChild(styleSheet);
+
+  btnYes.addEventListener('click', ()=>{
+    btnRow.style.display = 'none';
+    reveal.classList.add('show');
+    spawnPetals();
+  });
+</script>
+
+</body>
+</html>
